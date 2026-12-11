@@ -54,27 +54,27 @@ export const Testimonials = () => {
 
         {/* Featured Testimonial Hero Card & Side Navigation */}
         <div className="max-w-4xl mx-auto relative px-2 sm:px-0">
-          
-          {/* Left Arrow Button */}
-          <button
-            onClick={handlePrev}
-            className="absolute -left-3 sm:-left-5 lg:-left-7 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full bg-white/95 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-90 flex items-center justify-center backdrop-blur-xs"
-            aria-label="Previous review"
-          >
-            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
-
-          {/* Right Arrow Button */}
-          <button
-            onClick={handleNext}
-            className="absolute -right-3 sm:-right-5 lg:-right-7 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full bg-white/95 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-90 flex items-center justify-center backdrop-blur-xs"
-            aria-label="Next review"
-          >
-            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
 
           {/* Testimonial Card */}
           <div className="relative min-h-[290px] sm:min-h-[250px] py-1">
+            {/* Left Arrow Button */}
+            <button
+              onClick={handlePrev}
+              className="group absolute -left-3 sm:-left-5 lg:-left-7 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full bg-white/95 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white shadow-md hover:shadow-lg transition-all duration-300 ease-out cursor-pointer active:scale-90 flex items-center justify-center backdrop-blur-xs"
+              aria-label="Previous review"
+            >
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 ease-out group-hover:-translate-x-0.5" />
+            </button>
+
+            {/* Right Arrow Button */}
+            <button
+              onClick={handleNext}
+              className="group absolute -right-3 sm:-right-5 lg:-right-7 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full bg-white/95 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white shadow-md hover:shadow-lg transition-all duration-300 ease-out cursor-pointer active:scale-90 flex items-center justify-center backdrop-blur-xs"
+              aria-label="Next review"
+            >
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
+            </button>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id || currentIndex}
