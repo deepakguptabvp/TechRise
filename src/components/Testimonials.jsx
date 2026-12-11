@@ -74,15 +74,24 @@ export const Testimonials = () => {
           </button>
 
           {/* Testimonial Card */}
-          <div className="relative min-h-[290px] sm:min-h-[250px] overflow-hidden py-1">
+          <div className="relative min-h-[290px] sm:min-h-[250px] py-1">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id || currentIndex}
-                initial={{ opacity: 0, scale: 0.96, y: 15 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: -15 }}
-                transition={{ duration: 0.4 }}
-                className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-xl border border-slate-200 relative transition-all duration-300"
+                initial={{ opacity: 0, scale: 0.97, y: 14 }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                  y: 0,
+                  transition: { duration: 0.85, ease: [0.25, 0.1, 0.25, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.97,
+                  y: -14,
+                  transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] },
+                }}
+                className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-xl border border-slate-200 relative transition-shadow duration-700 ease-out"
               >
                 {/* Top Quote Icon & Stars */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 mb-4">
@@ -150,7 +159,7 @@ export const Testimonials = () => {
                   setIsAutoPlaying(false);
                   setCurrentIndex(idx);
                 }}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                className={`h-2 rounded-full transition-all duration-500 ease-out cursor-pointer ${
                   idx === currentIndex
                     ? "w-6 bg-blue-600"
                     : "w-2 bg-slate-300 hover:bg-slate-400"
