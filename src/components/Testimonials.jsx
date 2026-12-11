@@ -54,35 +54,44 @@ export const Testimonials = () => {
 
         {/* Featured Testimonial Hero Card & Side Navigation */}
         <div className="max-w-4xl mx-auto relative px-2 sm:px-0">
-          
-          {/* Left Arrow Button */}
-          <button
-            onClick={handlePrev}
-            className="absolute -left-3 sm:-left-5 lg:-left-7 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full bg-white/95 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-90 flex items-center justify-center backdrop-blur-xs"
-            aria-label="Previous review"
-          >
-            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
-
-          {/* Right Arrow Button */}
-          <button
-            onClick={handleNext}
-            className="absolute -right-3 sm:-right-5 lg:-right-7 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full bg-white/95 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-90 flex items-center justify-center backdrop-blur-xs"
-            aria-label="Next review"
-          >
-            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
 
           {/* Testimonial Card */}
-          <div className="relative min-h-[290px] sm:min-h-[250px] overflow-hidden py-1">
+          <div className="relative min-h-[290px] sm:min-h-[250px] py-1">
+            {/* Left Arrow Button */}
+            <button
+              onClick={handlePrev}
+              className="group absolute -left-3 sm:-left-5 lg:-left-7 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full bg-white/95 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white shadow-md hover:shadow-lg transition-all duration-300 ease-out cursor-pointer active:scale-90 flex items-center justify-center backdrop-blur-xs"
+              aria-label="Previous review"
+            >
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 ease-out group-hover:-translate-x-0.5" />
+            </button>
+
+            {/* Right Arrow Button */}
+            <button
+              onClick={handleNext}
+              className="group absolute -right-3 sm:-right-5 lg:-right-7 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full bg-white/95 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white shadow-md hover:shadow-lg transition-all duration-300 ease-out cursor-pointer active:scale-90 flex items-center justify-center backdrop-blur-xs"
+              aria-label="Next review"
+            >
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
+            </button>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id || currentIndex}
-                initial={{ opacity: 0, scale: 0.96, y: 15 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: -15 }}
-                transition={{ duration: 0.4 }}
-                className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-xl border border-slate-200 relative transition-all duration-300"
+                initial={{ opacity: 0, scale: 0.97, y: 14 }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                  y: 0,
+                  transition: { duration: 0.85, ease: [0.25, 0.1, 0.25, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.97,
+                  y: -14,
+                  transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] },
+                }}
+                className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-xl border border-slate-200 relative transition-shadow duration-700 ease-out"
               >
                 {/* Top Quote Icon & Stars */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 mb-4">
@@ -150,7 +159,7 @@ export const Testimonials = () => {
                   setIsAutoPlaying(false);
                   setCurrentIndex(idx);
                 }}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                className={`h-2 rounded-full transition-all duration-500 ease-out cursor-pointer ${
                   idx === currentIndex
                     ? "w-6 bg-blue-600"
                     : "w-2 bg-slate-300 hover:bg-slate-400"
